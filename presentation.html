@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reflex Training — Marketing &amp; Sales Transparency (Presentation)</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --green:#38701c;
+    --green-dark:#2f5f18;
+    --green-light:rgb(204,242,157);
+    --blue:#0071a8;
+    --ink:#17201a;
+    --ink-solid:#111111;
+    --muted:#6f7171;
+    --bg:#f3f4f4;
+    --card:#ffffff;
+    --border:rgb(236,237,237);
+    --red:#e0645c;
+    --radius:14px;
+    --radius-sm:4px;
+    --radius-md:8px;
+    --shadow:0 18px 50px rgba(64,65,65,0.08);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0; height:100%; overflow:hidden;}
+  body{
+    font-family:"Netto Reflex",Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.5;
+  }
+  a{color:inherit;}
+
+  /* ===== brand mark (reused once, on the cover slide) ===== */
+  .brand{display:flex; align-items:center; gap:14px; font-size:18px;}
+  .brand .logo-mark{
+    border:2px solid var(--green); border-radius:var(--radius-sm); padding:6px 14px;
+    font-weight:700; font-size:17px; color:var(--ink); letter-spacing:-0.01em;
+  }
+  .brand .tag{font-weight:500; color:var(--muted); font-size:14px; border-left:1px solid var(--border); padding-left:12px; margin-left:2px;}
+
+  /* ===== hero / cover ===== */
+  .hero{max-width:1280px; margin:0 auto; padding:0;}
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--green-light); color:var(--green-dark); font-weight:700; font-size:14px;
+    padding:8px 18px; border-radius:24px; letter-spacing:.03em; text-transform:uppercase;
+  }
+  .hero h1{
+    font-size:68px; font-weight:700; letter-spacing:-0.01em;
+    margin:26px 0 20px; max-width:1000px; line-height:1.1;
+  }
+  .hero p.lead{font-size:23px; color:var(--muted); max-width:840px; margin:0 0 36px; line-height:1.5;}
+  .hero-tags{display:flex; gap:14px; flex-wrap:wrap;}
+  .hero-tag{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md);
+    padding:14px 20px; font-size:16px; font-weight:600; color:var(--blue);
+    display:flex; align-items:center; gap:10px; box-shadow:var(--shadow);
+  }
+
+  /* ===== slide content column (successor to the old scrolling `section` rule) ===== */
+  .slide-inner{max-width:1680px; margin:0 auto; padding:64px 80px 112px; height:100%;}
+  .slide-center{display:flex; flex-direction:column; justify-content:center;}
+  .slide-inner.compact{padding:34px 64px 78px;}
+  .slide-inner.compact .section-head{margin-bottom:14px;}
+  .slide-inner.compact .section-head p{display:none;}
+  .slide-inner.compact .kpi-grid{gap:12px; margin-bottom:10px;}
+  .slide-inner.compact .charts-grid{gap:12px; margin-bottom:8px;}
+  .slide-inner.compact .dash-frame{padding:13px;}
+  .slide-inner.compact .dash-header{margin-bottom:10px;}
+  .slide-inner.compact .browser-bar{padding:7px 18px;}
+  .slide-inner.compact .kpi-card{padding:12px 15px;}
+  .slide-inner.compact .chart-card{padding:13px;}
+  .slide-inner.compact .chart-card h5{margin-bottom:8px;}
+  .slide-inner.compact .bars{height:84px;}
+  .slide-inner.compact .tablecard{padding:12px;}
+  .slide-inner.compact th{padding:6px 11px;}
+  .slide-inner.compact td{padding:6px 11px;}
+
+  /* the fixed nav/counter/notes chrome sits at real screen pixels outside #stage —
+     print has no such chrome, so give the full box back for print */
+  @media print{
+    .slide-inner{padding-bottom:64px;}
+    .slide-inner.compact{padding-bottom:34px;}
+  }
+
+  .section-head{margin-bottom:44px; max-width:900px;}
+  .kicker{font-size:14px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--green-dark);}
+  .section-head h2{font-size:42px; font-weight:700; margin:10px 0 14px; letter-spacing:-0.01em; line-height:1.15;}
+  .section-head p{color:var(--muted); font-size:19px; margin:0; line-height:1.5;}
+
+  .browser{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    border:1px solid var(--border); overflow:hidden;
+  }
+  .browser-bar{
+    background:var(--bg); padding:14px 20px; display:flex; align-items:center; gap:10px;
+    border-bottom:1px solid var(--border);
+  }
+  .browser-bar .dot{width:11px;height:11px;border-radius:50%;background:#d3d5cd;}
+  .browser-bar .url{
+    margin-left:12px; background:#fff; border:1px solid var(--border); border-radius:var(--radius-sm);
+    padding:7px 14px; font-size:14px; color:var(--muted); flex:1; max-width:420px;
+  }
+
+  /* status quo mock (real German site copy — left untranslated) */
+  .quo-nav{display:flex; align-items:center; justify-content:space-between; padding:18px 30px; border-bottom:1px solid var(--border);}
+  .quo-logo{font-weight:700; color:var(--green); font-size:22px;}
+  .quo-logo span{display:block; font-size:11px; color:var(--muted); font-weight:500;}
+  .quo-menu{display:flex; gap:28px; font-size:15px; color:var(--muted); font-weight:500;}
+  .quo-hero{background:var(--bg); padding:32px 30px;}
+  .quo-hero h3{margin:0 0 10px; font-size:24px;}
+  .quo-hero p{margin:0; color:var(--muted); font-size:15px; max-width:600px;}
+  .quo-tabs{display:flex; gap:28px; padding:18px 30px; border-bottom:1px solid var(--border); font-size:15px; color:var(--muted);}
+  .quo-tabs .active{color:var(--ink); font-weight:700; position:relative;}
+  .quo-tabs .active:after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:2px;background:var(--green);}
+  .quo-body{padding:36px 30px 42px; position:relative;}
+  .quo-body h4{margin:0 0 8px; font-size:20px;}
+  .quo-card{
+    background:var(--green-light); border-radius:var(--radius-md); padding:24px 26px; max-width:520px; margin-top:18px;
+  }
+  .quo-card .icon{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:13px;}
+  .quo-card strong{display:block; margin-bottom:8px; font-size:17px;}
+  .quo-card div.line{font-size:15px; color:#3a4a34; margin-bottom:4px;}
+  .callout{
+    position:absolute; top:26px; right:30px; max-width:300px;
+    background:#fdeceb; border:1px solid #f4c4c0; color:#8a3a33; border-radius:var(--radius-md);
+    padding:18px 20px; font-size:15px; font-weight:600; line-height:1.5;
+    box-shadow:0 6px 16px rgba(200,60,50,0.08);
+  }
+  .callout:before{content:"ℹ"; margin-right:4px;}
+
+  .stepper{display:flex; align-items:center; gap:10px; margin-bottom:28px; flex-wrap:wrap;}
+  .step-pill{
+    display:flex; align-items:center; gap:10px; padding:11px 18px; border-radius:28px;
+    border:1px solid var(--border); background:var(--card); font-size:15px; font-weight:600;
+    color:var(--muted); cursor:pointer; transition:all .18s; user-select:none;
+  }
+  .step-pill .num{
+    width:24px;height:24px;border-radius:50%; background:#e6e8e1; color:var(--muted);
+    display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:700;
+  }
+  .step-pill.active{background:var(--ink-solid); color:#fff; border-color:var(--ink-solid);}
+  .step-pill.active .num{background:var(--green); color:#fff;}
+  .step-arrow{color:var(--border); font-size:16px;}
+
+  .stage{position:relative; min-height:480px;}
+  .screen{display:none; animation:fadein .35s ease;}
+  .screen.active{display:block;}
+  @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .player-controls{display:flex; justify-content:space-between; align-items:center; margin-top:26px;}
+  .btn{
+    border:none; border-radius:var(--radius-sm); padding:14px 26px; font-weight:700; font-size:16px;
+    cursor:pointer; display:inline-flex; align-items:center; gap:10px; transition:all .15s;
+  }
+  .btn-primary{background:var(--green); color:#fff;}
+  .btn-primary:hover{background:var(--green-dark);}
+  .btn-ghost{background:transparent; color:var(--muted); border:1px solid var(--border);}
+  .btn-ghost:hover{background:var(--bg);}
+  .step-caption{font-size:16px; color:var(--muted); font-weight:600;}
+
+  .book-card{
+    background:linear-gradient(135deg,var(--green-light),#e3f3d0); border-radius:var(--radius-md); padding:28px 30px; max-width:560px; margin-top:20px;
+    border:1px solid #d7e8c3;
+  }
+  .book-card .icon{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:15px;}
+  .book-card strong{display:block; font-size:19px; margin-bottom:8px;}
+  .book-card p{font-size:15px; color:#3a4a34; margin:0 0 18px;}
+  .new-badge{background:var(--red); color:#fff; font-size:11px; font-weight:700; padding:4px 10px; border-radius:6px; letter-spacing:.04em; margin-left:8px; vertical-align:middle;}
+  .cta-btn{
+    background:var(--blue); color:#fff; border:none; border-radius:var(--radius-sm); padding:14px 22px;
+    font-weight:700; font-size:16px; display:inline-flex; align-items:center; gap:10px;
+    box-shadow:0 4px 12px rgba(0,113,168,0.3);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 4px 12px rgba(0,113,168,0.3);}50%{box-shadow:0 4px 18px rgba(0,113,168,0.55);}}
+
+  .cal-wrap{display:grid; grid-template-columns:260px 1fr; gap:0; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; margin-top:20px;}
+  .cal-side{background:#f8f9f6; padding:26px; border-right:1px solid var(--border);}
+  .cal-side h5{margin:0 0 6px; font-size:17px;}
+  .cal-side p{margin:0; font-size:14px; color:var(--muted);}
+  .cal-side .dur{margin-top:16px; font-size:14px; color:var(--muted); display:flex; align-items:center; gap:8px;}
+  .cal-main{padding:26px;}
+  .cal-date{font-size:16px; font-weight:700; margin-bottom:16px;}
+  .slots{display:flex; flex-wrap:wrap; gap:14px;}
+  .slot{
+    border:1px solid var(--border); border-radius:var(--radius-sm); padding:12px 20px; font-size:15px; font-weight:600;
+    color:var(--blue); cursor:pointer;
+  }
+  .slot.picked{background:var(--blue); color:#fff; border-color:var(--blue); position:relative;}
+  .cursor-ico{position:absolute; font-size:22px; right:-16px; bottom:-16px;}
+
+  .confirm-box{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:20px;}
+  .confirm-left{background:var(--green-light); border-radius:var(--radius-md); padding:32px; text-align:center;}
+  .check{width:64px;height:64px;border-radius:50%;background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; margin:0 auto 16px;}
+  .confirm-left h4{margin:0 0 8px; font-size:20px;}
+  .confirm-left p{margin:0; font-size:15px; color:#3a4a34;}
+  .capture-box{background:#0f1613; border-radius:var(--radius-md); padding:26px 28px; color:#d7ffd0; font-family:'SFMono-Regular',Consolas,monospace; font-size:14px;}
+  .capture-box .lbl{color:#8fbf52; font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.06em; margin-bottom:13px;}
+  .capture-box .row{display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px dashed #253026;}
+  .capture-box .row span:first-child{color:#8a998a;}
+  .capture-box .row span:last-child{color:#eafff0; text-align:right; word-break:break-all;}
+
+  .toast{
+    display:flex; align-items:center; gap:14px; background:#0f1613; color:#eafff0;
+    border-radius:var(--radius-md); padding:18px 22px; font-size:16px; font-weight:600; max-width:620px; margin-bottom:26px;
+  }
+  .toast .dotgreen{width:10px;height:10px;border-radius:50%;background:var(--green); flex-shrink:0;}
+  .kpi-tick-row{display:flex; gap:20px; flex-wrap:wrap;}
+  .kpi-tick{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px 24px; min-width:190px;
+    box-shadow:var(--shadow);
+  }
+  .kpi-tick .lbl{font-size:14px; color:var(--muted); font-weight:600; margin-bottom:8px;}
+  .kpi-tick .val{font-size:27px; font-weight:700;}
+  .kpi-tick .val .up{color:var(--green-dark); font-size:14px; font-weight:700; margin-left:7px;}
+
+  .dash-frame{padding:24px; background:#fafbf8;}
+  .dash-header{display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px;}
+  .dash-title{display:flex; align-items:center; gap:10px; font-weight:700; font-size:15px;}
+  .dash-title .sq{width:26px;height:26px;border-radius:var(--radius-sm);background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-size:13px;}
+  .dash-range{font-size:12px; color:var(--muted); border:1px solid var(--border); border-radius:var(--radius-sm); padding:7px 12px; background:#fff;}
+
+  .kpi-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:16px; margin-bottom:24px;}
+  .kpi-card{background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:19px 21px; box-shadow:var(--shadow);}
+  .kpi-card .lbl{font-size:12.5px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.03em; margin-bottom:9px;}
+  .kpi-card .val{font-size:28px; font-weight:700;}
+  .kpi-card .delta{font-size:13px; font-weight:700; margin-top:7px;}
+  .delta.pos{color:var(--green-dark);}
+  .delta.neg{color:var(--red);}
+
+  .charts-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:16px; margin-bottom:16px;}
+  .chart-card{background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; box-shadow:var(--shadow);}
+  .chart-card h5{margin:0 0 16px; font-size:15px; font-weight:700;}
+
+  .bars{display:flex; align-items:flex-end; gap:12px; height:150px;}
+  .bar{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:7px;}
+  .bar .fill{width:100%; border-radius:6px 6px 2px 2px; background:linear-gradient(180deg,var(--green),var(--green-dark));}
+  .bar .fill.alt{background:linear-gradient(180deg,#c3e6a0,#84bd3f);}
+  .bar .lbl{font-size:12px; color:var(--muted); font-weight:600;}
+
+  .donut{width:132px; height:132px; border-radius:50%; margin:0 auto 16px;
+    background:conic-gradient(var(--green) 0% 46%, #84bd3f 46% 74%, #cfd6c8 74% 90%, #efb14a 90% 100%);
+    position:relative;}
+  .donut:after{content:"";position:absolute; inset:24px; background:#fff; border-radius:50%;}
+  .legend{display:flex; flex-direction:column; gap:8px; font-size:13px;}
+  .legend .li{display:flex; align-items:center; gap:9px;}
+  .legend .sw{width:10px;height:10px;border-radius:2px;}
+
+  .tablecard{background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:20px; box-shadow:var(--shadow); overflow-x:auto;}
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  th{text-align:left; color:var(--muted); font-weight:700; padding:9px 11px; border-bottom:1px solid var(--border); white-space:nowrap;}
+  td{padding:10px 11px; border-bottom:1px solid #f0f1ec; white-space:nowrap;}
+  .tag-status{padding:4px 11px; border-radius:20px; font-size:12px; font-weight:700;}
+  .tag-status.gebucht{background:#fde9cf; color:#8a5a10;}
+  .tag-status.erschienen{background:var(--green-light); color:var(--green-dark);}
+  .tag-status.noshow{background:#fbdcda; color:#a7332b;}
+  .gclid-cell{font-family:monospace; font-size:12px; color:var(--muted);}
+
+  .flow{display:flex; align-items:stretch; gap:0; overflow-x:auto; padding:14px 0 30px;}
+  .flow-node{
+    flex:0 0 258px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md);
+    padding:24px 22px; box-shadow:var(--shadow); position:relative;
+  }
+  .flow-node .num{
+    width:30px;height:30px;border-radius:50%; background:var(--ink-solid); color:#fff; font-size:13px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; margin-bottom:15px;
+  }
+  .flow-node .ico{font-size:28px; margin-bottom:10px;}
+  .flow-node h6{margin:0 0 8px; font-size:17px; font-weight:700;}
+  .flow-node p{margin:0; font-size:14px; color:var(--muted); line-height:1.5;}
+  .flow-arrow{flex:0 0 50px; display:flex; align-items:center; justify-content:center; color:#b9beb0; font-size:24px;}
+
+  .subflow{margin-top:22px; background:#fff; border:1px solid var(--border); border-radius:var(--radius-md); padding:28px; box-shadow:var(--shadow);}
+  .subflow h5{margin:0 0 18px; font-size:18px; font-weight:700;}
+  .rule-list{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
+  .rule{background:#f8f9f6; border-radius:var(--radius-md); padding:18px 20px; font-size:15px;}
+  .rule .n{display:inline-flex; width:24px;height:24px;border-radius:50%;background:var(--green); color:#fff; align-items:center; justify-content:center; font-size:13px; font-weight:700; margin-right:9px;}
+  .rule strong{display:block; margin-top:8px; margin-bottom:4px; font-size:15px;}
+  .rule span{color:var(--muted);}
+
+  .benefit-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .benefit{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md); padding:30px; box-shadow:var(--shadow);}
+  .benefit .ico{width:48px;height:48px;border-radius:var(--radius-sm);background:var(--green-light); display:flex; align-items:center; justify-content:center; font-size:23px; margin-bottom:18px;}
+  .benefit h6{margin:0 0 10px; font-size:19px; font-weight:700;}
+  .benefit p{margin:0; font-size:16px; color:var(--muted); line-height:1.5;}
+
+  .quote-block{
+    background:linear-gradient(135deg,#13241a,#1d3a24); color:#eafff0; border-radius:16px; padding:44px 48px; margin-top:44px;
+  }
+  .quote-block .q{font-size:24px; font-weight:600; line-height:1.55; max-width:1100px;}
+  .quote-block .who{margin-top:18px; font-size:15px; color:#a3d98a; font-weight:700;}
+
+  .roadmap{display:grid; grid-template-columns:repeat(5,1fr); gap:18px;}
+  .rstep{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-md); padding:26px; box-shadow:var(--shadow); position:relative;}
+  .rstep .rn{font-size:32px; font-weight:700; color:#dfe4d7; margin-bottom:13px;}
+  .rstep h6{margin:0 0 8px; font-size:17px; font-weight:700;}
+  .rstep p{margin:0; font-size:14.5px; color:var(--muted); line-height:1.45;}
+
+  .cta-final{
+    margin-top:48px; background:var(--ink-solid); border-radius:16px; padding:46px 50px; color:#fff;
+    display:flex; align-items:center; justify-content:space-between; gap:26px; flex-wrap:wrap;
+  }
+  .cta-final h3{margin:0 0 10px; font-size:27px;}
+  .cta-final p{margin:0; color:#c3cabf; font-size:16px; max-width:560px; line-height:1.5;}
+  .cta-final .btn-primary{background:var(--green); padding:16px 30px; font-size:17px;}
+
+  .slide-footnote{margin-top:26px; font-size:13px; color:var(--muted); text-align:center;}
+
+  .divider-note{
+    display:flex; align-items:center; gap:16px; margin:0 0 34px; padding:0;
+    color:var(--muted); font-size:14px; font-weight:600;
+  }
+  .divider-note .ln{flex:1; height:1px; background:var(--border);}
+
+  /* ===================================================================
+     PRESENTATION MECHANICS — stage / track / slide / nav / notes
+     Structural pattern adapted from the Blindwerk reference deck;
+     all colors/typography below use the Reflex tokens above.
+     =================================================================== */
+  #root{
+    position:fixed; inset:0; overflow:hidden;
+    background:var(--bg);
+    display:flex; align-items:center; justify-content:center;
+  }
+  #stage{
+    position:relative; width:1920px; height:1080px; overflow:hidden;
+    flex:0 0 auto; transform-origin:center center;
+    background:var(--card); box-shadow:var(--shadow);
+  }
+  #track{
+    position:absolute; top:0; left:0; height:1080px; display:flex;
+    transition:transform .45s cubic-bezier(.4,0,.2,1);
+  }
+  section.slide{
+    position:relative; flex:0 0 1920px; width:1920px; height:1080px;
+    overflow:hidden; background:var(--bg);
+  }
+
+  .nav-btn{
+    position:fixed; top:50%; transform:translateY(-50%); z-index:20;
+    border:none; background:transparent; color:var(--muted);
+    font-size:36px; line-height:1; cursor:pointer; padding:14px 18px;
+    font-family:inherit; transition:color .15s;
+  }
+  .nav-btn:hover{color:var(--green);}
+  .nav-btn:disabled{color:var(--border); opacity:.5; cursor:default;}
+  .nav-btn:disabled:hover{color:var(--border);}
+  #slidePrevBtn{left:16px;}
+  #slideNextBtn{right:16px;}
+
+  #counter{
+    position:fixed; bottom:18px; left:50%; transform:translateX(-50%); z-index:20;
+    color:var(--muted); font-size:12px; letter-spacing:.08em; font-weight:600;
+    font-family:inherit;
+  }
+
+  #notesToggle, .pdf-hint{
+    position:fixed; z-index:30;
+    font-family:inherit; transition:bottom .2s ease;
+  }
+  #notesToggle{bottom:16px; right:24px;}
+  .pdf-hint{bottom:16px; left:24px;}
+  #root.notes-open #notesToggle, #root.notes-open .pdf-hint{bottom:calc(28vh + 14px);}
+
+  #notesPanel{
+    position:fixed; left:0; right:0; bottom:0; z-index:25;
+    background:linear-gradient(135deg,#13241a,#1d3a24); color:#eafff0;
+    border-top:2px solid var(--green);
+    padding:24px 60px 28px; font-size:16px; line-height:1.5; font-weight:400;
+    max-height:28vh; overflow-y:auto; display:none;
+    font-family:inherit;
+  }
+  #notesPanel.show{display:block;}
+  #notesPanel b{color:#a3d98a; font-weight:700; letter-spacing:.05em; font-size:12px; display:block; margin-bottom:8px; text-transform:uppercase;}
+
+  @media(max-width:720px){
+    #notesPanel{padding:18px 24px 22px; font-size:14px;}
+  }
+
+  /* ===== print / PDF export ===== */
+  @media print {
+    @page { size: 16in 9in; margin: 0; }
+    html, body { overflow: visible !important; height: auto !important; }
+    #root   { position: static; inset: auto; overflow: visible; display: block; background:#fff; }
+    #stage  { position: static; width: 1920px; height: auto; overflow: visible; transform: none !important; box-shadow:none; }
+    #track  { position: static; height: auto; display: block; transform: none !important; transition: none !important; }
+    section.slide {
+      position: relative;
+      width: 1920px; height: 1080px;
+      page-break-after: always; break-after: page;
+      overflow: hidden;
+    }
+    section.slide:last-child { page-break-after: auto; break-after: auto; }
+    #slidePrevBtn, #slideNextBtn, #counter, #notesToggle, #notesPanel, .pdf-hint {
+      display: none !important;
+    }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div id="root">
+  <div id="stage">
+    <div id="track">
+
+      <!-- ============ SLIDE 1 · COVER ============ -->
+      <section class="slide">
+        <div class="slide-inner slide-center">
+          <div class="brand" style="margin-bottom:48px;"><span class="logo-mark">reflex</span><span class="tag">Click-Dummy — Measurable Booking Journey</span></div>
+          <span class="badge">● Concept Preview for Reflex Winkelmann</span>
+          <div class="hero">
+            <h1>From Isolated Bookings to Actionable Visibility</h1>
+            <p class="lead">Reflex Training is currently booked entirely by phone or email, which works operationally but gives limited visibility into where inquiries come from and how they convert. Instead of starting with an analysis phase, we start with the target picture: one dashboard connecting website visitors, bookings, show-up rate and source — then show exactly how we'd get there, technically.</p>
+            <div class="hero-tags">
+              <div class="hero-tag">🎯 Live Performance Dashboard</div>
+              <div class="hero-tag">📅 Online Booking via Zeeg</div>
+              <div class="hero-tag">📊 MVP Tracking Layer</div>
+              <div class="hero-tag">🔁 Optional Feedback Loop to Campaigns</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 2 · TARGET PICTURE (DASHBOARD) ============ -->
+      <section class="slide">
+        <div class="slide-inner compact">
+          <div class="section-head">
+            <div class="kicker">01 · Target Picture</div>
+            <h2>This is what actionable visibility could look like</h2>
+            <p>Instead of another report at the end of an analysis phase, we lead with the target picture: one dashboard connecting website visitors, bookings, show-up rate and campaign source — actionable tools, not slides. Example below with illustrative data for "Reflex Training".</p>
+          </div>
+
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="dot" style="background:#e6786f"></div><div class="dot" style="background:#e8c15a"></div><div class="dot" style="background:#7cb98a"></div>
+              <div class="url">dashboard.reflex-winkelmann.internal / training-performance</div>
+            </div>
+            <div class="dash-frame">
+              <div class="dash-header">
+                <div class="dash-title"><span class="sq">R</span> Reflex Training — Performance Dashboard</div>
+                <div class="dash-range">Aug 1 – Sep 30, 2026 ▾</div>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card"><div class="lbl">Website Visitors</div><div class="val">4,812</div><div class="delta pos">▲ 12% vs. last month</div></div>
+                <div class="kpi-card"><div class="lbl">Bookings</div><div class="val">128</div><div class="delta pos">▲ 8%</div></div>
+                <div class="kpi-card"><div class="lbl">Show-ups</div><div class="val">99</div><div class="delta pos">77% show-up rate</div></div>
+                <div class="kpi-card"><div class="lbl">Avg. Booking → Appointment</div><div class="val">18 days</div><div class="delta neg">▲ 3 days slower</div></div>
+                <div class="kpi-card"><div class="lbl">Attributed Bookings</div><div class="val">74%</div><div class="delta pos">of bookings with source data (e.g. gclid)</div></div>
+              </div>
+
+              <div class="charts-grid">
+                <div class="chart-card">
+                  <h5>Bookings per Week · Booked vs. Attended</h5>
+                  <div class="bars">
+                    <div class="bar"><div class="fill" style="height:60%"></div><div class="fill alt" style="height:20px"></div><div class="lbl">W31</div></div>
+                    <div class="bar"><div class="fill" style="height:75%"></div><div class="fill alt" style="height:22px"></div><div class="lbl">W32</div></div>
+                    <div class="bar"><div class="fill" style="height:50%"></div><div class="fill alt" style="height:16px"></div><div class="lbl">W33</div></div>
+                    <div class="bar"><div class="fill" style="height:90%"></div><div class="fill alt" style="height:28px"></div><div class="lbl">W34</div></div>
+                    <div class="bar"><div class="fill" style="height:68%"></div><div class="fill alt" style="height:20px"></div><div class="lbl">W35</div></div>
+                    <div class="bar"><div class="fill" style="height:82%"></div><div class="fill alt" style="height:26px"></div><div class="lbl">W36</div></div>
+                  </div>
+                </div>
+                <div class="chart-card">
+                  <h5>Traffic Source</h5>
+                  <div class="donut"></div>
+                  <div class="legend">
+                    <div class="li"><span class="sw" style="background:var(--green)"></span> Google Ads · 46%</div>
+                    <div class="li"><span class="sw" style="background:#84bd3f"></span> Organic · 28%</div>
+                    <div class="li"><span class="sw" style="background:#cfd6c8"></span> Direct · 16%</div>
+                    <div class="li"><span class="sw" style="background:#efb14a"></span> Social · 10%</div>
+                  </div>
+                </div>
+                <div class="chart-card">
+                  <h5>Preferred Time Slots</h5>
+                  <div class="bars" style="height:120px;">
+                    <div class="bar"><div class="fill" style="height:40%"></div><div class="lbl">9am</div></div>
+                    <div class="bar"><div class="fill" style="height:70%"></div><div class="lbl">11am</div></div>
+                    <div class="bar"><div class="fill" style="height:100%"></div><div class="lbl">2pm</div></div>
+                    <div class="bar"><div class="fill" style="height:60%"></div><div class="lbl">4pm</div></div>
+                  </div>
+                  <p style="margin:14px 0 0;font-size:13px;color:var(--muted);">Most booked slot: <strong style="color:var(--ink)">2:00 PM</strong></p>
+                </div>
+              </div>
+
+              <div class="tablecard">
+                <h5 style="margin:0 0 12px;font-size:15px;font-weight:700;">Recent Bookings</h5>
+                <table>
+                  <thead><tr><th>Booked On</th><th>Appointment</th><th>Time</th><th>Source / Campaign ID (e.g. gclid)</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>Aug 4, 2026</td><td>Sep 7, 2026</td><td>5:45 PM</td><td class="gclid-cell">Cj0KCQjwm8bTBhDW…</td><td><span class="tag-status gebucht">booked</span></td></tr>
+                    <tr><td>Aug 4, 2026</td><td>Sep 7, 2026</td><td>5:15 PM</td><td class="gclid-cell">Cj0KCQjwm8bTBhDW…</td><td><span class="tag-status erschienen">attended</span></td></tr>
+                    <tr><td>Aug 3, 2026</td><td>Aug 17, 2026</td><td>2:00 PM</td><td class="gclid-cell">EAIaIQobChMImPnk…</td><td><span class="tag-status erschienen">attended</span></td></tr>
+                    <tr><td>Jul 29, 2026</td><td>Aug 10, 2026</td><td>2:45 PM</td><td class="gclid-cell">— (organic)</td><td><span class="tag-status noshow">no show</span></td></tr>
+                    <tr><td>Aug 7, 2026</td><td>Aug 10, 2026</td><td>3:45 PM</td><td class="gclid-cell">CjwKCAjwhNbTBhB4…</td><td><span class="tag-status gebucht">booked</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 3 · THE GAP ============ -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="divider-note"><span class="ln"></span> but today <span class="ln"></span></div>
+          <div class="section-head">
+            <div class="kicker">02 · Reality Check</div>
+            <h2>The Current Visibility Gap</h2>
+            <p>Today, training inquiries are handled through phone and email. That works operationally, but it creates limited visibility into source, follow-up status and business impact. This is the real "Kontakt" page today:</p>
+          </div>
+
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="dot" style="background:#e6786f"></div><div class="dot" style="background:#e8c15a"></div><div class="dot" style="background:#7cb98a"></div>
+              <div class="url">reflex-winkelmann.com/de/kontakt</div>
+            </div>
+            <div class="quo-nav">
+              <div class="quo-logo">reflex<span>Thinking solutions.</span></div>
+              <div class="quo-menu"><span>Produkte</span><span>Lösungen &amp; Referenzen</span><span>Service</span><span>Über Reflex</span><span style="color:var(--ink);font-weight:700;">Kontakt</span></div>
+            </div>
+            <div class="quo-tabs" style="padding-top:20px;">
+              <span>Vertriebskontakt</span><span>After Sales &amp; Service</span><span class="active">Reflex Training</span><span>Allgemeiner Kontakt</span>
+            </div>
+            <div class="quo-body">
+              <h4>Ihr Kontakt zum Reflex Training</h4>
+              <p style="font-size:16px;color:var(--muted);max-width:600px;">Sie sind an unserem umfangreichen Trainingsangebot interessiert, haben Rückfragen zu einer Buchung oder möchten ein auf Ihr Unternehmen individuell abgestimmtes Seminar buchen?</p>
+              <div class="quo-card">
+                <div class="icon">🎓</div>
+                <strong>Schulungen, Seminare &amp; Trainings</strong>
+                <div class="line">📞 Tel.: +49 2382 7069-9581 · Mo.–Fr.: 8:00 – 15:30 Uhr</div>
+                <div class="line">✉️ seminare@reflex.de</div>
+              </div>
+              <div class="callout">Sign-ups happen only by phone or email today — there's no structured way to see source, campaign attribution, or a link to systems like Google Ads or CRM.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 4 · HOW WE GET THERE (CONTEXT) ============ -->
+      <section class="slide">
+        <div class="slide-inner slide-center">
+          <div class="section-head" style="max-width:1100px;">
+            <div class="kicker">03 · How We Get There</div>
+            <h2 style="font-size:54px;">From click to confirmed appointment — and back into your systems</h2>
+            <p style="font-size:22px;">Click through the proposed booking flow below, then see the technical architecture behind it. The customer-facing pages stay in German (Reflex's actual market); the mechanics are explained here in English.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 5 · BOOKING JOURNEY (INTERACTIVE) ============ -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="stepper" id="stepper"></div>
+
+          <div class="browser">
+            <div class="browser-bar">
+              <div class="dot" style="background:#e6786f"></div><div class="dot" style="background:#e8c15a"></div><div class="dot" style="background:#7cb98a"></div>
+              <div class="url" id="urlbar">reflex-winkelmann.com/de/kontakt</div>
+            </div>
+            <div class="stage">
+
+              <!-- Screen 1 -->
+              <div class="screen active" data-screen="1">
+                <div class="quo-nav">
+                  <div class="quo-logo">reflex<span>Thinking solutions.</span></div>
+                  <div class="quo-menu"><span>Produkte</span><span>Lösungen &amp; Referenzen</span><span>Service</span><span style="color:var(--ink);font-weight:700;">Kontakt</span></div>
+                </div>
+                <div class="quo-tabs" style="padding-top:20px;">
+                  <span>Vertriebskontakt</span><span>After Sales &amp; Service</span><span class="active">Reflex Training</span><span>Allgemeiner Kontakt</span>
+                </div>
+                <div class="quo-body">
+                  <h4>Ihr Kontakt zum Reflex Training</h4>
+                  <p style="font-size:16px;color:var(--muted);max-width:600px;">Sie sind an unserem umfangreichen Trainingsangebot interessiert? Buchen Sie Ihren Wunschtermin jetzt direkt online — schnell, unkompliziert und ohne Wartezeit.</p>
+                  <div class="book-card">
+                    <div class="icon">🎓</div>
+                    <strong>Schulungen, Seminare &amp; Trainings <span class="new-badge">NEU</span></strong>
+                    <p>Wählen Sie ein freies Zeitfenster und buchen Sie in unter 60 Sekunden — inkl. automatischer Bestätigung.</p>
+                    <button class="cta-btn">📅 Termin jetzt online buchen</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 2 -->
+              <div class="screen" data-screen="2">
+                <div class="quo-nav"><div class="quo-logo">reflex<span>Thinking solutions.</span></div><div style="font-size:14px;color:var(--muted);">powered by zeeg</div></div>
+                <div class="quo-body">
+                  <h4>Wählen Sie Ihren Wunschtermin</h4>
+                  <div class="cal-wrap">
+                    <div class="cal-side">
+                      <h5>Reflex Grundlagentraining</h5>
+                      <p>Präsenzschulung · 90 Minuten</p>
+                      <div class="dur">⏱ 90 Min</div>
+                      <div class="dur">📍 Vor Ort bei Reflex Winkelmann</div>
+                    </div>
+                    <div class="cal-main">
+                      <div class="cal-date">Montag, 17. August 2026</div>
+                      <div class="slots">
+                        <div class="slot">09:00</div>
+                        <div class="slot">11:00</div>
+                        <div class="slot picked">14:00<span class="cursor-ico">👆</span></div>
+                        <div class="slot">16:00</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 3 -->
+              <div class="screen" data-screen="3">
+                <div class="quo-body">
+                  <div class="confirm-box">
+                    <div class="confirm-left">
+                      <div class="check">✓</div>
+                      <h4>Termin gebucht!</h4>
+                      <p>Montag, 17.08.2026 · 14:00 Uhr<br>Bestätigung wurde per E-Mail versendet.</p>
+                    </div>
+                    <div class="capture-box">
+                      <div class="lbl">Captured in the background</div>
+                      <div class="row"><span>invitee_uuid</span><span>zg-O6a5e0ee1de577</span></div>
+                      <div class="row"><span>appointment_date</span><span>2026-08-17</span></div>
+                      <div class="row"><span>appointment_time</span><span>14:00</span></div>
+                      <div class="row"><span>gclid</span><span>EAIaIQobChMImPnk_Zbh…</span></div>
+                      <div class="row"><span>scheduling_page</span><span>Reflex Training</span></div>
+                      <div class="row"><span>status</span><span>booked</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen 4 -->
+              <div class="screen" data-screen="4">
+                <div class="quo-body">
+                  <h4 style="margin-bottom:16px;">Automatically processed</h4>
+                  <div class="toast"><span class="dotgreen"></span> New booking captured → tracking layer updated → dashboard refreshed live</div>
+                  <div class="kpi-tick-row">
+                    <div class="kpi-tick"><div class="lbl">Bookings (Month)</div><div class="val">128 <span class="up">▲ +1</span></div></div>
+                    <div class="kpi-tick"><div class="lbl">with source ID</div><div class="val">74%</div></div>
+                    <div class="kpi-tick"><div class="lbl">Avg. Booking → Appointment</div><div class="val">18 days</div></div>
+                    <div class="kpi-tick"><div class="lbl">Show-up Rate</div><div class="val">77%</div></div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <span class="step-caption" id="stepCaption">Step 1 of 4 · Website with booking widget</span>
+            <div style="display:flex;gap:10px;">
+              <button class="btn btn-ghost" id="prevBtn">← Back</button>
+              <button class="btn btn-primary" id="nextBtn">Next →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 6 · TECHNICAL ARCHITECTURE ============ -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div style="margin-bottom:22px;">
+            <h3 style="font-size:32px; font-weight:700; margin:0 0 12px;">The technical architecture behind it</h3>
+            <p style="color:var(--muted); font-size:18px; margin:0; max-width:1000px; line-height:1.5;">Website → Calendar → MVP Tracking Layer → Dashboard — with an optional feedback loop into systems like Google Ads or CRM, so future campaigns and follow-ups can optimize toward attended appointments instead of just bookings.</p>
+          </div>
+
+          <div class="flow">
+            <div class="flow-node">
+              <div class="num">1</div><div class="ico">🌐</div>
+              <h6>Website</h6>
+              <p>Booking widget on the training page. On click, a source identifier (e.g. <strong>gclid</strong> from a Google Ads campaign) is captured if present in the URL.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="num">2</div><div class="ico">📅</div>
+              <h6>Zeeg Calendar</h6>
+              <p>The prospect books an open slot directly. Zeeg generates a unique <strong>invitee_uuid</strong> per booking.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="num">3</div><div class="ico">📊</div>
+              <h6>MVP Tracking Layer</h6>
+              <p><strong>Tracking_Raw</strong> (source ID per website click, e.g. gclid) is matched via UUID with the <strong>Zeeg export</strong> (status: booked/attended). Currently implemented as a structured spreadsheet — the fastest way to prove the model.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="num">4</div><div class="ico">🎯</div>
+              <h6>Offline Conversion Upload (optional)</h6>
+              <p>Only appointments actually <strong>attended</strong>, with a source ID, are output in the required format for offline conversion imports (e.g. Google Ads) and uploaded on a regular schedule.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="num">5</div><div class="ico">📈</div>
+              <h6>Dashboard &amp; Optimization Loop</h6>
+              <p>Campaign platforms — e.g. Google Ads — can learn which clicks lead to real appointments if this loop is activated. In parallel, the live dashboard from step 01 is generated.</p>
+            </div>
+          </div>
+
+          <div class="subflow">
+            <h5>Automatic filter logic in the tracking layer ("Offline_Upload" tab)</h5>
+            <div class="rule-list">
+              <div class="rule"><span class="n">1</span><strong>Status = attended</strong><span>Only appointments marked "attended" in the Zeeg export count as a conversion — not the booking itself.</span></div>
+              <div class="rule"><span class="n">2</span><strong>UUID match</strong><span>The Zeeg UUID must match an invitee_uuid in Tracking_Raw.</span></div>
+              <div class="rule"><span class="n">3</span><strong>Source ID present</strong><span>Only bookings with a source identifier (e.g. gclid) can be fed back into a campaign platform — organic appointments are excluded from that specific loop.</span></div>
+            </div>
+            <p style="margin:20px 0 0;font-size:14px;color:var(--muted); line-height:1.5;">Fields exported: Google Click ID, Conversion Name, Conversion Time (appointment start, Europe/Berlin timezone), Conversion Value, Conversion Currency — in the format required for offline conversion imports (e.g. Google Ads). Recommended upload frequency: at least weekly.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 7 · WHY IT MATTERS ============ -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="section-head">
+            <div class="kicker">04 · Why It Matters</div>
+            <h2>What this changes for Reflex</h2>
+            <p>Reflex Training is not necessarily the biggest revenue driver at Reflex — but it's a contained, low-risk place to prove this model. The core problem isn't missing software; it's the missing link between marketing/sales activity and business outcome. Once proven here, the same approach extends to exhibitions, the product selector and other higher-impact touchpoints.</p>
+          </div>
+
+          <div class="benefit-grid">
+            <div class="benefit">
+              <div class="ico">🎯</div>
+              <h6>Offline Marketing Becomes Measurable</h6>
+              <p>Trainings, exhibitions and consultations become quantifiable touchpoints — not just "we attended event X".</p>
+            </div>
+            <div class="benefit">
+              <div class="ico">📉</div>
+              <h6>Smarter Campaign Steering</h6>
+              <p>Campaign platforms receive a high-quality signal — an attended appointment, not just a click — and can shift budget toward what actually performs. Google Ads is one example among several possible integrations.</p>
+            </div>
+            <div class="benefit">
+              <div class="ico">🧩</div>
+              <h6>A Building Block for the Bigger Picture</h6>
+              <p>The same UUID/gclid logic can later be applied to exhibitions, the product configurator and other touchpoints — the foundation for the planned 2026 awareness strategy.</p>
+            </div>
+          </div>
+
+          <div class="quote-block">
+            <div class="q">"We don't start with an analysis and end with recommendations — we start by showing what the target picture looks like. To make it work reliably, we then map the touchpoints, systems and data flows behind it."</div>
+            <div class="who">Starting point for the conversation with Jacek</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SLIDE 8 · NEXT STEPS / CTA ============ -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="section-head">
+            <div class="kicker">05 · Proposal</div>
+            <h2>Marketing &amp; Sales Transparency Sprint</h2>
+            <p>Before implementing this reliably across Reflex, we need to map the relevant touchpoints, systems and data flows once. The sprint defines the target picture, identifies the most relevant visibility gaps and prioritizes the first MVP implementation. Instead of a classic consulting project, this is a compact, execution-focused entry point:</p>
+          </div>
+
+          <div class="roadmap">
+            <div class="rstep"><div class="rn">01</div><h6>Target Picture</h6><p>What should be visible at the end? A shared target picture for reporting and attribution.</p></div>
+            <div class="rstep"><div class="rn">02</div><h6>Touchpoint &amp; Data Reality Check</h6><p>Which touchpoints (training, exhibitions, product selector, social) really exist — and what data do they actually generate?</p></div>
+            <div class="rstep"><div class="rn">03</div><h6>Gap Analysis</h6><p>What's missing to make the target picture technically and organizationally possible?</p></div>
+            <div class="rstep"><div class="rn">04</div><h6>MVP Roadmap</h6><p>Which pragmatic first step creates visible transparency fastest — e.g. this booking flow case?</p></div>
+            <div class="rstep"><div class="rn">05</div><h6>First Implementation Option</h6><p>A concrete recommendation for where to start — e.g. this booking flow — with scope, effort and expected visibility gain.</p></div>
+          </div>
+
+          <div class="cta-final">
+            <div>
+              <h3>Ready for the next step?</h3>
+              <p>This click-dummy shows the principle using Reflex Training. In the sprint, we apply the same logic to further touchpoints and connect it to CRM and revenue data.</p>
+            </div>
+            <button class="btn btn-primary">Define the first measurable MVP →</button>
+          </div>
+
+          <div class="slide-footnote">Concept preview · prepared for the conversation with Reflex Winkelmann · all figures &amp; data are illustrative · <a href="index.html" style="text-decoration:underline;">View full page →</a></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <button id="slidePrevBtn" class="nav-btn" aria-label="Previous slide">‹</button>
+  <button id="slideNextBtn" class="nav-btn" aria-label="Next slide">›</button>
+  <div id="counter">01 / 08</div>
+  <button id="notesToggle" class="btn btn-ghost" type="button">Notes (N)</button>
+  <button class="pdf-hint btn btn-ghost" type="button" onclick="window.print()">Export as PDF (Browser Print)</button>
+  <div id="notesPanel"></div>
+</div>
+
+<script>
+  /* ===== booking-journey stepper (Slide 5) — unchanged from the source clickdummy ===== */
+  const totalSteps = 4;
+  let current = 1;
+  const captions = {
+    1: "Step 1 of 4 · Website with booking widget",
+    2: "Step 2 of 4 · Calendar selection (Zeeg)",
+    3: "Step 3 of 4 · Confirmation & background data capture",
+    4: "Step 4 of 4 · Tracking layer & dashboard update automatically"
+  };
+  const urls = {
+    1: "reflex-winkelmann.com/de/kontakt",
+    2: "reflex-winkelmann.com/de/kontakt/training/book",
+    3: "reflex-winkelmann.com/de/kontakt/training/confirmation",
+    4: "internal-tracking.reflex-winkelmann.internal/training"
+  };
+  const stepLabels = ['Website','Calendar','Confirmation','Dashboard'];
+
+  const stepperEl = document.getElementById('stepper');
+  function buildStepper(){
+    stepperEl.innerHTML = '';
+    for(let i=1;i<=totalSteps;i++){
+      const pill = document.createElement('div');
+      pill.className = 'step-pill' + (i===current?' active':'');
+      pill.innerHTML = '<span class="num">'+i+'</span>'+ stepLabels[i-1];
+      pill.onclick = ()=>{ current = i; render(); };
+      stepperEl.appendChild(pill);
+      if(i<totalSteps){
+        const arrow = document.createElement('div');
+        arrow.className = 'step-arrow';
+        arrow.textContent = '→';
+        stepperEl.appendChild(arrow);
+      }
+    }
+  }
+
+  function render(){
+    document.querySelectorAll('.screen').forEach(s=>{
+      s.classList.toggle('active', parseInt(s.dataset.screen)===current);
+    });
+    document.getElementById('stepCaption').textContent = captions[current];
+    document.getElementById('urlbar').textContent = urls[current];
+    document.getElementById('prevBtn').disabled = current===1;
+    document.getElementById('prevBtn').style.opacity = current===1 ? 0.4 : 1;
+    buildStepper();
+  }
+
+  document.getElementById('nextBtn').onclick = ()=>{ current = current<totalSteps ? current+1 : 1; render(); };
+  document.getElementById('prevBtn').onclick = ()=>{ if(current>1){ current--; render(); } };
+
+  render();
+</script>
+
+<script>
+  /* ===== presentation deck mechanics — adapted from the Blindwerk reference pattern ===== */
+  (function () {
+    var COUNT = 8;
+    var NOTES = [
+      "Start with the target picture, not with analysis — this framing sets up the whole conversation.",
+      "Lead with the dashboard, not a report — this is the outcome we're proposing to build toward.",
+      "This is the real German contact page today — everything runs through phone/email with limited attribution.",
+      "Emphasize that Reflex Training is a clean MVP use case, not the full solution — contained, low-risk, easy to prove.",
+      "Click through all four steps live — this is the actual proposed customer-facing flow, not just a diagram.",
+      "The point is not Zeeg or Google Sheets, but the logic of measurable touchpoints — the spreadsheet is just the fastest way to prove the model.",
+      "Anchor on the quote: we start by showing the target picture, then map what's needed to make it reliable.",
+      "This is a compact, execution-focused sprint proposal, not a classic consulting engagement — end on the CTA."
+    ];
+    var active = 0;
+    var notesVisible = false;
+
+    var root = document.getElementById('root');
+    var track = document.getElementById('track');
+    var stage = document.getElementById('stage');
+    var counter = document.getElementById('counter');
+    var notesPanel = document.getElementById('notesPanel');
+    var slidePrevBtn = document.getElementById('slidePrevBtn');
+    var slideNextBtn = document.getElementById('slideNextBtn');
+    var notesToggle = document.getElementById('notesToggle');
+
+    function setNotesVisible(v) {
+      notesVisible = v;
+      notesPanel.classList.toggle('show', notesVisible);
+      root.classList.toggle('notes-open', notesVisible);
+      if (notesVisible) renderNotes();
+    }
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function render() {
+      track.style.transform = 'translateX(' + (-active * 1920) + 'px)';
+      counter.textContent = pad(active + 1) + ' / ' + pad(COUNT);
+      slidePrevBtn.disabled = active === 0;
+      slideNextBtn.disabled = active === COUNT - 1;
+      if (notesVisible) renderNotes();
+    }
+
+    function renderNotes() {
+      notesPanel.innerHTML = '<b>Speaker Notes · Slide ' + pad(active + 1) + '</b>' + NOTES[active];
+    }
+
+    function setActive(i) {
+      active = Math.max(0, Math.min(COUNT - 1, i | 0));
+      render();
+    }
+
+    function go(d) { setActive(active + d); }
+
+    slidePrevBtn.addEventListener('click', function () { go(-1); });
+    slideNextBtn.addEventListener('click', function () { go(1); });
+
+    notesToggle.addEventListener('click', function () { setNotesVisible(!notesVisible); });
+
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+      else if (e.key === 'Home') setActive(0);
+      else if (e.key === 'End') setActive(COUNT - 1);
+      else if (e.key === 'n' || e.key === 'N') { setNotesVisible(!notesVisible); }
+    });
+
+    function applyScale() {
+      var scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) || 1;
+      stage.style.transform = 'scale(' + scale + ')';
+    }
+    window.addEventListener('resize', applyScale);
+
+    applyScale();
+    render();
+  })();
+</script>
+
+</body>
+</html>
