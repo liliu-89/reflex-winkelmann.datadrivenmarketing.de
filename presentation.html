@@ -149,6 +149,7 @@
   .stage{position:relative; min-height:480px;}
   .screen{display:none; animation:fadein .35s ease;}
   .screen.active{display:block;}
+  .screen-print-label{display:none;}
   @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
 
   .player-controls{display:flex; justify-content:space-between; align-items:center; margin-top:26px;}
@@ -399,6 +400,19 @@
       display: none !important;
     }
     * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+
+    /* Slide 5's booking journey has 4 interactive states that only show one
+       at a time on screen — for print, show all 4 stacked in sequence so
+       nothing is missing from the exported PDF. */
+    #slide-booking { height: auto; overflow: visible; }
+    #slide-booking .stepper { display: none; }
+    #slide-booking .screen {
+      display: block !important;
+      page-break-inside: avoid; break-inside: avoid;
+      margin-bottom: 40px; padding-top: 28px; border-top: 1px solid var(--border);
+    }
+    #slide-booking .screen:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+    .screen-print-label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
   }
 </style>
 </head>
@@ -555,7 +569,7 @@
       </section>
 
       <!-- ============ SLIDE 5 · BOOKING JOURNEY (INTERACTIVE) ============ -->
-      <section class="slide">
+      <section class="slide" id="slide-booking">
         <div class="slide-inner">
           <div class="stepper" id="stepper"></div>
 
@@ -568,6 +582,7 @@
 
               <!-- Screen 1 -->
               <div class="screen active" data-screen="1">
+                <div class="screen-print-label">Step 1 of 4 · Website with booking widget — reflex-winkelmann.com/de/kontakt</div>
                 <div class="quo-nav">
                   <div class="quo-logo">reflex<span>Thinking solutions.</span></div>
                   <div class="quo-menu"><span>Produkte</span><span>Lösungen &amp; Referenzen</span><span>Service</span><span style="color:var(--ink);font-weight:700;">Kontakt</span></div>
@@ -589,6 +604,7 @@
 
               <!-- Screen 2 -->
               <div class="screen" data-screen="2">
+                <div class="screen-print-label">Step 2 of 4 · Calendar selection (Zeeg) — reflex-winkelmann.com/de/kontakt/training/book</div>
                 <div class="quo-nav"><div class="quo-logo">reflex<span>Thinking solutions.</span></div><div style="font-size:14px;color:var(--muted);">powered by zeeg</div></div>
                 <div class="quo-body">
                   <h4>Wählen Sie Ihren Wunschtermin</h4>
@@ -614,6 +630,7 @@
 
               <!-- Screen 3 -->
               <div class="screen" data-screen="3">
+                <div class="screen-print-label">Step 3 of 4 · Confirmation &amp; background data capture — reflex-winkelmann.com/de/kontakt/training/confirmation</div>
                 <div class="quo-body">
                   <div class="confirm-box">
                     <div class="confirm-left">
@@ -636,6 +653,7 @@
 
               <!-- Screen 4 -->
               <div class="screen" data-screen="4">
+                <div class="screen-print-label">Step 4 of 4 · Tracking layer &amp; dashboard update automatically — internal-tracking.reflex-winkelmann.internal/training</div>
                 <div class="quo-body">
                   <h4 style="margin-bottom:16px;">Automatically processed</h4>
                   <div class="toast"><span class="dotgreen"></span> New booking captured → tracking layer updated → dashboard refreshed live</div>
