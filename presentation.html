@@ -402,16 +402,26 @@
     * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 
     /* Slide 5's booking journey has 4 interactive states that only show one
-       at a time on screen — for print, show all 4 stacked in sequence so
-       nothing is missing from the exported PDF. */
+       at a time on screen — for print, show all 4, each starting on its own
+       page. Screens keep their natural (unforced) content height rather than
+       being stretched to a fixed 1080px box: Chrome's print pagination was
+       found to silently drop content onto blank pages when a forced page
+       break was combined with an explicit fixed height + overflow:hidden on
+       the broken element. Natural height + page-break-before is reliable. */
     #slide-booking { height: auto; overflow: visible; }
-    #slide-booking .stepper { display: none; }
+    #slide-booking .slide-inner { padding-top: 0; }
+    #slide-booking .stepper,
+    #slide-booking .browser-bar,
+    #slide-booking .player-controls { display: none; }
     #slide-booking .screen {
       display: block !important;
-      page-break-inside: avoid; break-inside: avoid;
-      margin-bottom: 40px; padding-top: 28px; border-top: 1px solid var(--border);
+      animation: none !important;
+      opacity: 1 !important; transform: none !important;
+      padding-top: 64px;
     }
-    #slide-booking .screen:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+    #slide-booking .screen:not(:first-child) {
+      page-break-before: always; break-before: page;
+    }
     .screen-print-label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 14px; }
   }
 </style>
