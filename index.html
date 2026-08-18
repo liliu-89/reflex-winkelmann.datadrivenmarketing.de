@@ -147,6 +147,7 @@
   .btn{
     border:none; border-radius:var(--radius-sm); padding:11px 20px; font-weight:700; font-size:13.5px;
     cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:all .15s;
+    text-decoration:none;
   }
   .btn-primary{background:var(--green); color:#fff;}
   .btn-primary:hover{background:var(--green-dark);}
@@ -672,7 +673,8 @@
       <h3>Ready for the next step?</h3>
       <p>This click-dummy shows the principle using Reflex Training. In the sprint, we apply the same logic to further touchpoints and connect it to CRM and revenue data.</p>
     </div>
-    <button class="btn btn-primary">Define the first measurable MVP →</button>
+    <span id="mvpMail" style="unicode-bidi:bidi-override; direction: rtl; display:none;">ed.gnitekramnevirdatad@uil.il</span>
+    <a class="btn btn-primary" id="mvpCta" href="#">Define the first measurable MVP →</a>
   </div>
 </section>
 
@@ -728,6 +730,15 @@
   document.getElementById('prevBtn').onclick = ()=>{ if(current>1){ current--; render(); } };
 
   render();
+</script>
+
+<script>
+  (function(){
+    var enc = document.getElementById('mvpMail').textContent;
+    var email = enc.split('').reverse().join('');
+    var subject = encodeURIComponent('Reflex Training - Define the first measurable MVP');
+    document.getElementById('mvpCta').href = 'mailto:' + email + '?subject=' + subject;
+  })();
 </script>
 
 </body>
